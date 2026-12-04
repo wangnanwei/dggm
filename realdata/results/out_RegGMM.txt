@@ -1,0 +1,2 @@
+RegGMM: n = 178, p = 73, q = 120
+done in 62.8 min

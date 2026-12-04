@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Diagonal coefficients: mean (standard error) over replicates. Lasso and RegGMM assume a constant diagonal ($\hat\gamma_j=(\log\hat\sigma^{jj},0,\dots,0)$) and select no diagonal covariate effects (--).}
+\label{tab:diagonal}
+\begin{tabular}{llccc}
+\toprule
+$n$ & Method & Err$(\Gamma)$ & TPR$_\Gamma$ & FPR$_\Gamma$ \\
+\midrule
+\multirow{3}{*}{500} & Lasso & 71.41 (0.04) & -- & -- \\
+ & RegGMM & 74.25 (0.08) & -- & -- \\
+ & TwoStep-DGGM & \textbf{28.10 (0.12)} & 0.990 (0.001) & 0.122 (0.001) \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & 71.30 (0.02) & -- & -- \\
+ & RegGMM & 73.56 (0.04) & -- & -- \\
+ & TwoStep-DGGM & \textbf{18.88 (0.07)} & 1.000 (0.000) & 0.133 (0.001) \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & 71.25 (0.01) & -- & -- \\
+ & RegGMM & 72.65 (0.02) & -- & -- \\
+ & TwoStep-DGGM & \textbf{12.95 (0.07)} & 1.000 (0.000) & 0.138 (0.001) \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & 71.22 (0.01) & -- & -- \\
+ & RegGMM & 72.27 (0.02) & -- & -- \\
+ & TwoStep-DGGM & \textbf{10.51 (0.06)} & 1.000 (0.000) & 0.138 (0.002) \\
+\bottomrule
+\end{tabular}
+\end{table}

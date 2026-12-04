@@ -1,0 +1,24 @@
+\section{Results}
+Tables~\ref{tab:selection}--\ref{tab:diagonal} report means and standard errors over the
+\nrep\ replicates; Figure~\ref{fig:box} shows the spread over replicates of six main
+criteria. Table~\ref{tab:convergence} summarises the convergence of TwoStep-DGGM and
+Table~\ref{tab:time} the computing time.
+
+\input{tab_selection.tex}
+\input{tab_paired.tex}
+\input{tab_inactive.tex}
+\input{tab_covsel.tex}
+\input{tab_estimation.tex}
+\input{tab_diagonal.tex}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{boxplots.pdf}
+\caption{Distribution over the \nrep\ replicates of TPR$_B$, FPR$_B$, precision of $B$, the
+number of false terms in the blocks of the diagonal-only covariates 6--10, FPR$_X$ and
+Err$(\Omega)_{\mathrm{off}}$ for each sample size and method.}
+\label{fig:box}
+\end{figure}
+
+\input{tab_convergence.tex}
+\input{tab_time.tex}

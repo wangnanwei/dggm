@@ -1,0 +1,2 @@
+2026-11-08 13:12:05 start RegGMM cores 4 
+2026-11-08 14:14:53 done in 62.8 min

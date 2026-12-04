@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\newcommand{\bscaletext}{In this study the covariate matrices $B_1,\dots,B_5$ are then multiplied by \bscale\ ($B_0$ unchanged).}
+
+\title{Simulation study 12 with 100 replicates: decoupled design\\
+($B_1,\dots,B_5\times2$), $n=500$, $1000$, $2000$, $3000$}
+\author{Nanwei Wang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report repeats simulation study 12 with 100 replicates and an additional sample size
+$n=3000$. In the decoupled design covariates 1--5 change the network and covariates 6--10
+change only the diagonal of $K(u)$; the covariate effects $B_1,\dots,B_5$ are doubled. Lasso,
+RegGMM and TwoStep-DGGM are compared at $n=500$, 1000, 2000 and 3000 with 100 replicates each,
+$\alpha=0.25$ for both sparse group lasso methods and $\lambda$ chosen by cross-validation (CV
+minimum). The four sample sizes were run separately with 100 worker processes each.
+\end{abstract}
+
+\input{methods.tex}
+
+\paragraph{Why the design separates the two roles.}
+With a covariate-dependent diagonal, $\theta_{jk}(u)=-K_{jk}(u)/K_{jj}(u)$. For a method
+that assumes a constant diagonal, the best linear approximation of $\theta_{jk}(u)$ in the
+design $D_j$ contains, besides the scaled $[B_h]_{jk}$, terms proportional to
+$[B_0]_{jk}\gamma_{jh}$ for every covariate $h$ that changes $K_{jj}$
+(for a binary $u_h$, $e^{-\gamma_{jh}u_h}=1+(e^{-\gamma_{jh}}-1)u_h$ exactly).
+These induced terms are not zero in the truth of the DGGM but are needed by a
+constant-diagonal fit. Here they fall in the blocks of covariates 6--10, which have no
+edges, so they count as false positives.
+
+\input{design.tex}
+\input{results.tex}
+\input{discussion12.tex}
+
+\section*{Software and computation}
+\sloppy
+R code: \texttt{build\_graph.R}, \texttt{sim\_data.R} (data), \texttt{lasso\_nodewise.R},
+\texttt{reggmm.R}, \texttt{twostep\_dggm.R} (methods), \texttt{evaluate.R} (evaluation),
+\texttt{sim12\_engine.R} with the scripts \texttt{run\_sim12\_n500.R}, \ldots,
+\texttt{run\_sim12\_n3000.R} (one per sample size), and \texttt{make\_report12\_100.R} (tables and
+figure). The simulations ran on a Windows computer with two AMD EPYC 9654 processors (192 cores,
+384 logical processors) and 384 GB RAM, R 4.6.1, with 100 R worker processes per sample size;
+each (replicate, method, node) fit was one job (15{,}000 jobs per sample size), with dynamic load
+balancing.
+
+\end{document}

@@ -1,0 +1,17 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Convergence of TwoStep-DGGM over nodes and replicates: number of node-wise fits that met the stopping rule within 50 iterations, average and maximum number of iterations, and number of node-wise fits with no selected term (all methods).}
+\label{tab:convergence}
+\begin{tabular}{lcccccc}
+\toprule
+& & & & \multicolumn{3}{c}{Empty node fits} \\ \cmidrule(lr){5-7}
+$n$ & Converged & Mean iter. & Max iter. & Lasso & RegGMM & TwoStep-DGGM \\
+\midrule
+500 & 4905/5000 & 6.5 & 50 & 447 & 1755 & 1190 \\
+1000 & 4938/5000 & 6.6 & 50 & 106 & 805 & 428 \\
+2000 & 4943/5000 & 7.1 & 50 & 3 & 189 & 68 \\
+3000 & 4944/5000 & 7.4 & 50 & 0 & 34 & 4 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,41 @@
+Rare-variant sensitivity analysis: 12 SNPs with < 10 carriers removed (q = 108)
+Dropped SNPs: rs6701524 (4), rs723210 (6), rs10509346 (4), rs10519202 (6), rs1347069 (9), rs2053158 (3), rs503314 (2), rs7286558 (5), rs4118334 (4), rs882664 (5), rs2328489 (3), rs1267622 (1)
+Kim & Zhang (2026) SNPs dropped: rs6701524, rs10509346, rs1347069, rs503314
+Kim & Zhang (2026) SNPs retained: rs10519201, rs306098
+Mean model: residuals of the q = 108 fit are identical to the main fit (max abs diff 0.0e+00)
+
+===== RegGMM =====
+B_0: 275 -> 312 edges; shared 270 (98% of q=120, 87% of q=108); Jaccard 0.85; same sign 270/270; cor of partial correlations 0.992
+B_0 degree: correlation 0.944, mean |change| 1.10; isolated genes 26 -> 23; top-5 hubs overlap 4/5
+Top hubs q=120: PDGFRB, CDKN1A, DDB2, PRKCA, SHC2; q=108: PRKCA, PDGFRB, CDKN1A, DDB2, CALM1
+Covariate-specific edges on the 106 common SNPs: 106 -> 152; shared 84 (79% of q=120); Jaccard 0.48
+SNPs modifying the network: 39 -> 49; 34 in both; cor of per-SNP edge counts 0.872
+Age: 3 -> 6 edges; 2 shared
+Diagonal: 0 -> 0 covariates; 0 -> 0 genes; age 0 -> 0 genes (0 shared, 0 same sign); cor(gamma_age) NA, max |diff| 0.000
+Convergence: not applicable (RegGMM)
+
+===== TwoStep =====
+B_0: 444 -> 446 edges; shared 427 (96% of q=120, 96% of q=108); Jaccard 0.92; same sign 427/427; cor of partial correlations 0.978
+B_0 degree: correlation 0.984, mean |change| 0.66; isolated genes 13 -> 13; top-5 hubs overlap 4/5
+Top hubs q=120: MAPK3, CDKN1A, CALM1, PRKCA, DDB2; q=108: MAPK3, CDKN1A, PRKCA, MAP2K2, DDB2
+Covariate-specific edges on the 106 common SNPs: 269 -> 301; shared 157 (58% of q=120); Jaccard 0.38
+SNPs modifying the network: 68 -> 71; 60 in both; cor of per-SNP edge counts 0.868
+Age: 12 -> 9 edges; 7 shared
+Diagonal: 40 -> 40 covariates; 27 -> 24 genes; age 13 -> 14 genes (13 shared, 13 same sign); cor(gamma_age) 0.995, max |diff| 0.028
+Convergence: 71/73 -> 71/73 nodes
+
+Old contributions of the 12 dropped SNPs (q = 120 fit):
+        snp carriers edges_RegGMM diag_RegGMM edges_TwoStep diag_TwoStep
+  rs6701524        4            5           0            17            0
+   rs723210        6            4           0             9            0
+ rs10509346        4            7           0            11            0
+ rs10519202        6            0           0             0            0
+  rs1347069        9            5           0            11            0
+  rs2053158        3            4           0            23            0
+   rs503314        2            3           0             0            0
+  rs7286558        5            1           0             6            0
+  rs4118334        4            0           0             6            0
+   rs882664        5            3           0             4            0
+  rs2328489        3            1           0             6            0
+  rs1267622        1            1           0             1            0
+

@@ -1,0 +1,3 @@
+TwoStep q=108: n = 178, p = 73, q = 108; dropped 12 rare SNPs
+73 node(s) to fit on 16 core(s)
+TwoStep done: 414.4 core-minutes; saved <DGGM_ROOT>/realdata/results/sens_q108/fit_TwoStep_q108.rds

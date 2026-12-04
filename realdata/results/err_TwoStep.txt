@@ -1,0 +1,4 @@
+TwoStep-DGGM: 73 nodes on 16 core(s)...
+done in 5829s: 71/73 nodes converged, iterations 2-50
+Error: unexpected ',' in "X,"
+Execution halted

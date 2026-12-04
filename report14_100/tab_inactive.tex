@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Inactive covariates: the diagonal-only covariates 11--15 (which change $K_{jj}(u)$ but no edge) and the noise covariates 16--100. Sel.: proportion of these covariates selected (at least one nonzero term); Sel.$^{(2)}$: at least two terms; FP: number of false terms in their blocks. Mean (standard error); best mean in bold.}
+\label{tab:inactive}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llcccccc}
+\toprule
+$n$ & Method & Sel.\ (11--15) & Sel.$^{(2)}$ (11--15) & FP (11--15) & Sel.\ (16--100) & Sel.$^{(2)}$ (16--100) & FP (16--100) \\
+\midrule
+\multirow{3}{*}{500} & Lasso & 0.99 (0.00) & 0.97 (0.01) & 30.6 (0.6) & 0.937 (0.004) & 0.776 (0.008) & 253.2 (3.4) \\
+ & RegGMM & 0.76 (0.02) & 0.59 (0.02) & 17.3 (1.0) & 0.357 (0.011) & 0.224 (0.012) & 88.5 (5.9) \\
+ & TwoStep-DGGM & \textbf{0.29 (0.02)} & \textbf{0.15 (0.02)} & \textbf{3.2 (0.4)} & \textbf{0.280 (0.011)} & \textbf{0.160 (0.010)} & \textbf{61.4 (5.0)} \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & 1.00 (0.00) & 1.00 (0.00) & 59.9 (0.8) & 0.983 (0.002) & 0.927 (0.004) & 396.1 (4.7) \\
+ & RegGMM & 0.99 (0.00) & 0.96 (0.01) & 72.4 (2.3) & 0.471 (0.010) & 0.356 (0.011) & 178.1 (10.2) \\
+ & TwoStep-DGGM & \textbf{0.35 (0.02)} & \textbf{0.20 (0.02)} & \textbf{4.3 (0.4)} & \textbf{0.333 (0.008)} & \textbf{0.214 (0.009)} & \textbf{85.2 (5.1)} \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & 1.00 (0.00) & 1.00 (0.00) & 110.8 (1.1) & 0.996 (0.001) & 0.980 (0.002) & 562.5 (5.4) \\
+ & RegGMM & 1.00 (0.00) & 1.00 (0.00) & 247.4 (4.5) & 0.577 (0.009) & 0.486 (0.008) & 376.6 (17.9) \\
+ & TwoStep-DGGM & \textbf{0.47 (0.02)} & \textbf{0.28 (0.02)} & \textbf{7.3 (0.8)} & \textbf{0.418 (0.009)} & \textbf{0.309 (0.009)} & \textbf{152.8 (12.3)} \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & 1.00 (0.00) & 1.00 (0.00) & 150.7 (1.5) & 0.999 (0.000) & 0.992 (0.001) & 663.8 (6.9) \\
+ & RegGMM & 1.00 (0.00) & 1.00 (0.00) & 422.0 (6.4) & 0.623 (0.010) & 0.533 (0.008) & 578.5 (23.8) \\
+ & TwoStep-DGGM & \textbf{0.52 (0.02)} & \textbf{0.34 (0.02)} & \textbf{11.0 (1.6)} & \textbf{0.466 (0.010)} & \textbf{0.376 (0.010)} & \textbf{217.9 (22.7)} \\
+\bottomrule
+\end{tabular}}
+\end{table}

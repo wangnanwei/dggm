@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{booktabs,multirow,graphicx,float}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+
+\title{Simulation study 14 with 100 replicates:\\ edge-only, shared and diagonal-only covariates\\
+with balanced network effects, $n=500$, $1000$, $2000$, $3000$}
+\author{Nanwei Wang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This report repeats simulation study 14 with 100 replicates per sample size. Five covariates
+change only the network (the off-diagonal elements of $K(u)$), five change both the network
+and the diagonal, and five change only the diagonal; the remaining 85 covariates have no
+effect. The population network $B_0$ and the covariate effects $B_1,\dots,B_{10}$ are scaled
+by the same factor, so that population and covariate terms have about the same size. Lasso,
+RegGMM and TwoStep-DGGM are compared at $n=500$, 1000, 2000 and 3000 with \nrep\ replicates
+each, with $\alpha=0.25$ for both sparse group lasso methods and $\lambda$ chosen by
+cross-validation (CV minimum). The four sample sizes were run separately with 100 worker
+processes each. Results are reported separately for each group of covariates.
+\end{abstract}
+
+\input{methods.tex}
+
+\paragraph{What the three covariate groups test.}
+With a covariate-dependent diagonal, $\theta_{jk}(u)=-K_{jk}(u)/K_{jj}(u)$. For a method that
+assumes a constant diagonal, the best linear approximation of $\theta_{jk}(u)$ in the design
+$D_j$ contains, besides the scaled $[B_h]_{jk}$, terms proportional to $[B_0]_{jk}\gamma_{jh}$
+for every covariate $h$ that changes $K_{jj}$ (for a binary $u_h$,
+$e^{-\gamma_{jh}u_h}=1+(e^{-\gamma_{jh}}-1)u_h$ exactly). For the edge-only covariates 1--5
+there are no such terms; for the shared covariates 6--10 they fall in blocks that also
+contain true terms (as in studies 7--9); for the diagonal-only covariates 11--15 they fall in
+blocks without any true term (as covariates 6--10 in studies 10--12).
+
+\input{design.tex}
+\input{results.tex}
+\input{discussion14.tex}
+
+\section*{Software and computation}
+\sloppy
+R code: \texttt{build\_graph.R}, \texttt{sim\_data.R} (data), \texttt{lasso\_nodewise.R},
+\texttt{reggmm.R}, \texttt{twostep\_dggm.R} (methods), \texttt{evaluate.R} (evaluation),
+\texttt{sim14\_engine.R} with the scripts \texttt{run\_sim14\_n500.R}, \ldots,
+\texttt{run\_sim14\_n3000.R} (one per sample size), and \texttt{make\_report14\_100.R} (tables and
+figure). The simulations ran on a Windows computer with two AMD EPYC 9654 processors (192 cores,
+384 logical processors) and 384 GB RAM, R 4.6.1, with 100 R worker processes per sample size;
+each (replicate, method, node) fit was one job (15{,}000 jobs per sample size), with dynamic load
+balancing.
+
+\end{document}

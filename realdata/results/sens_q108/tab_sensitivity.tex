@@ -1,0 +1,24 @@
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Rare-variant sensitivity analysis: the 12 SNPs with fewer than 10 carriers are removed ($q=108$) and the whole pipeline is rerun. Rows with ``common SNPs'' use the same 106 SNPs in both fits, so the 34 (RegGMM) and 94 (TwoStep) edges attached to the dropped SNPs are excluded from both columns.}
+\label{tab:rd_rare}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{RegGMM} & \multicolumn{2}{c}{TwoStep} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $q=120$ & $q=108$ & $q=120$ & $q=108$ \\
+\midrule
+Edges in $\hat B_0$ & 275 & 312 & 444 & 446 \\
+Shared with the $q=120$ fit & \multicolumn{2}{c}{270 (98\%)} & \multicolumn{2}{c}{427 (96\%)} \\
+Jaccard similarity of $\hat B_0$ & \multicolumn{2}{c}{0.85} & \multicolumn{2}{c}{0.92} \\
+Isolated genes in $\hat B_0$ & 26 & 23 & 13 & 13 \\
+Covariate-specific edges, common SNPs & 106 & 152 & 269 & 301 \\
+~~shared with the $q=120$ fit & \multicolumn{2}{c}{84 (79\%)} & \multicolumn{2}{c}{157 (58\%)} \\
+Common SNPs modifying the network & 39 & 49 & 68 & 71 \\
+Age: edges modified & 3 & 6 & 12 & 9 \\
+Age: genes with a diagonal effect & -- & -- & 13 & 14 \\
+Covariates with a diagonal effect & -- & -- & 40 & 40 \\
+\bottomrule
+\end{tabular}
+\end{table}

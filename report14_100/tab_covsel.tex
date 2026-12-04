@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Covariate selection over the 10 active (1--10) and 90 inactive (11--100) covariates: mean (standard error). Sel.: proportion of the group selected; TPR$_X$, FPR$_X$: a covariate is selected if at least one $[\hat B_h]_{jk}\neq0$. Best mean in bold.}
+\label{tab:covsel}
+\begin{tabular}{llcccc}
+\toprule
+$n$ & Method & Sel.\ (1--5) & Sel.\ (6--10) & TPR$_X$ & FPR$_X$ \\
+\midrule
+\multirow{3}{*}{500} & Lasso & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.940 (0.004) \\
+ & RegGMM & 0.64 (0.02) & 0.87 (0.01) & 0.76 (0.01) & 0.379 (0.011) \\
+ & TwoStep-DGGM & 0.54 (0.02) & 0.56 (0.02) & 0.55 (0.02) & \textbf{0.280 (0.011)} \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.984 (0.002) \\
+ & RegGMM & 0.90 (0.01) & \textbf{1.00 (0.00)} & 0.95 (0.01) & 0.500 (0.010) \\
+ & TwoStep-DGGM & 0.82 (0.01) & 0.73 (0.01) & 0.78 (0.01) & \textbf{0.334 (0.008)} \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.996 (0.001) \\
+ & RegGMM & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.601 (0.009) \\
+ & TwoStep-DGGM & 0.99 (0.00) & 0.90 (0.01) & 0.95 (0.01) & \textbf{0.421 (0.009)} \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.999 (0.000) \\
+ & RegGMM & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & \textbf{1.00 (0.00)} & 0.644 (0.009) \\
+ & TwoStep-DGGM & \textbf{1.00 (0.00)} & 0.98 (0.01) & 0.99 (0.00) & \textbf{0.469 (0.010)} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Covariate selection over the 5 active (1--5) and 95 inactive (6--100) covariates: mean (standard error). A covariate $h$ is selected if at least one $[\hat B_h]_{jk}\neq0$. Best mean in bold.}
+\label{tab:covsel}
+\begin{tabular}{llcc}
+\toprule
+$n$ & Method & TPR$_X$ & FPR$_X$ \\
+\midrule
+\multirow{3}{*}{500} & Lasso & \textbf{1.00 (0.00)} & 0.875 (0.006) \\
+ & RegGMM & 0.74 (0.02) & 0.342 (0.013) \\
+ & TwoStep-DGGM & 0.63 (0.02) & \textbf{0.305 (0.009)} \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & \textbf{1.00 (0.00)} & 0.956 (0.003) \\
+ & RegGMM & 0.99 (0.00) & 0.448 (0.011) \\
+ & TwoStep-DGGM & 0.97 (0.01) & \textbf{0.356 (0.008)} \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & \textbf{1.00 (0.00)} & 0.988 (0.002) \\
+ & RegGMM & \textbf{1.00 (0.00)} & 0.514 (0.009) \\
+ & TwoStep-DGGM & \textbf{1.00 (0.00)} & \textbf{0.403 (0.006)} \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & \textbf{1.00 (0.00)} & 0.996 (0.001) \\
+ & RegGMM & \textbf{1.00 (0.00)} & 0.557 (0.008) \\
+ & TwoStep-DGGM & \textbf{1.00 (0.00)} & \textbf{0.413 (0.007)} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Edge selection: mean (standard error) over the 100 replicates of the true and false positive rates of the nonzero terms $[\hat B_h]_{jk}$, $j<k$, $h=0,\dots,q$ (151 true, 123{,}574 null terms), and precision $=$ TP$/$(TP$+$FP), where TP and FP are the numbers of true and false nonzero terms. FPR$_B$ is multiplied by 1000. Best mean in bold.}
+\label{tab:selection}
+\begin{tabular}{llccc}
+\toprule
+$n$ & Method & TPR$_B$ & FPR$_B$ ($\times10^{3}$) & Precision \\
+\midrule
+\multirow{3}{*}{500} & Lasso & 0.142 (0.002) & 1.90 (0.03) & 0.085 (0.001) \\
+ & RegGMM & 0.254 (0.005) & \textbf{1.38 (0.05)} & 0.197 (0.005) \\
+ & TwoStep-DGGM & \textbf{0.332 (0.006)} & 1.47 (0.04) & \textbf{0.224 (0.005)} \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & 0.243 (0.002) & 3.19 (0.04) & 0.086 (0.001) \\
+ & RegGMM & 0.493 (0.006) & 2.68 (0.08) & 0.191 (0.004) \\
+ & TwoStep-DGGM & \textbf{0.581 (0.005)} & \textbf{2.16 (0.04)} & \textbf{0.252 (0.003)} \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & 0.356 (0.002) & 4.81 (0.05) & 0.084 (0.001) \\
+ & RegGMM & 0.753 (0.005) & 5.04 (0.11) & 0.158 (0.002) \\
+ & TwoStep-DGGM & \textbf{0.799 (0.003)} & \textbf{2.97 (0.06)} & \textbf{0.252 (0.003)} \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & 0.424 (0.002) & 5.92 (0.05) & 0.081 (0.001) \\
+ & RegGMM & 0.861 (0.002) & 7.14 (0.11) & 0.130 (0.002) \\
+ & TwoStep-DGGM & \textbf{0.879 (0.002)} & \textbf{3.19 (0.05)} & \textbf{0.255 (0.003)} \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[ht]
+\centering
+\caption{In-sample conditional Gaussian (pseudo-)likelihood of the two fitted models on the same 178 subjects, with complexity penalties. NLL is $-\sum_{i,j}\log p(y_{ij}\mid y_{i,-j},x_i)$; lower is better. df counts unique off-diagonal terms plus nonzero diagonal coefficients. AIC/BIC/eBIC are descriptive composite-likelihood scores, not formal model-selection tests. The aggregate gain is concentrated in one gene; see the note below the table.}
+\label{tab:rd_fit}
+\begin{tabular}{lrr}
+\toprule
+ & RegGMM & TwoStep \\
+\midrule
+Conditional NLL & 22567 & 16223 \\
+Joint Gaussian NLL & 23446 & 17417 \\
+Subjects with PD $K(x_i)$ & 178 & 178 \\
+Effective df & 491 & 970 \\
+AIC & 46116 & 34386 \\
+BIC ($n=178$) & 47678 & 37472 \\
+BIC ($np=12{,}994$) & 49785 & 41634 \\
+eBIC ($\gamma=0.5$) & 53912 & 49788 \\
+Improvement in conditional NLL & \multicolumn{2}{c}{6344 (28.1\%)} \\
+~~excluding the single largest gene & \multicolumn{2}{c}{849 (3.8\%)} \\
+Genes fit better by TwoStep & \multicolumn{2}{c}{62/73} \\
+Subjects fit better by TwoStep & \multicolumn{2}{c}{172/178} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2mm}
+{\footnotesize
+The largest single-gene contribution (CALML4, 5495) accounts for 87\% of the gain: RegGMM's constant-diagonal estimator gives $\hat\sigma_{jj}=67.8$ for that gene (conditional variance 0.0147) after selecting 1085 terms with $n=178$. TwoStep's $\hat K_{jj}(0)$ is 2.67. All scores are in-sample.
+}
+\end{table}

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Estimation error: mean (standard error) over replicates. Best mean in bold.}
+\label{tab:estimation}
+\begin{tabular}{llccccc}
+\toprule
+$n$ & Method & Err$(B)$ & Err$(\Omega)_{\mathrm{off}}$ & Err$(\Omega)_{\mathrm{diag}}$ & Err$(\Omega)$ & RelErr$(\Omega)$ \\
+\midrule
+\multirow{3}{*}{500} & Lasso & \textbf{28.20 (0.06)} & 8.93 (0.03) & 378.0 (3.9) & 387.0 (3.9) & 0.672 (0.004) \\
+ & RegGMM & 29.23 (0.14) & 10.02 (0.71) & 499.6 (45.8) & 509.6 (46.2) & 0.757 (0.026) \\
+ & TwoStep-DGGM & 28.51 (0.05) & \textbf{8.24 (0.05)} & \textbf{81.3 (1.4)} & \textbf{89.5 (1.3)} & \textbf{0.324 (0.002)} \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & 26.24 (0.05) & 7.41 (0.02) & 370.2 (0.8) & 377.6 (0.8) & 0.660 (0.000) \\
+ & RegGMM & 26.31 (0.06) & 7.11 (0.05) & 396.9 (2.6) & 404.0 (2.6) & 0.688 (0.002) \\
+ & TwoStep-DGGM & \textbf{25.30 (0.05)} & \textbf{5.78 (0.04)} & \textbf{42.4 (0.4)} & \textbf{48.2 (0.4)} & \textbf{0.238 (0.001)} \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & 24.54 (0.04) & 6.11 (0.02) & 369.4 (0.6) & 375.6 (0.6) & 0.658 (0.000) \\
+ & RegGMM & 22.85 (0.06) & 5.00 (0.03) & 385.7 (0.7) & 390.7 (0.7) & 0.673 (0.000) \\
+ & TwoStep-DGGM & \textbf{21.48 (0.06)} & \textbf{3.75 (0.03)} & \textbf{23.0 (0.2)} & \textbf{26.8 (0.2)} & \textbf{0.178 (0.001)} \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & 23.84 (0.04) & 5.53 (0.02) & 368.3 (0.5) & 373.9 (0.5) & 0.656 (0.000) \\
+ & RegGMM & 21.07 (0.06) & 4.15 (0.03) & 382.1 (0.5) & 386.2 (0.5) & 0.669 (0.000) \\
+ & TwoStep-DGGM & \textbf{19.25 (0.06)} & \textbf{2.88 (0.03)} & \textbf{16.2 (0.2)} & \textbf{19.1 (0.2)} & \textbf{0.150 (0.001)} \\
+\bottomrule
+\end{tabular}
+\end{table}

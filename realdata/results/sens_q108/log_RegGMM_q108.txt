@@ -1,0 +1,3 @@
+RegGMM q=108: n = 178, p = 73, q = 108; dropped 12 rare SNPs
+73 node(s) to fit on 4 core(s)
+RegGMM done: 87.7 core-minutes; saved <DGGM_ROOT>/realdata/results/sens_q108/fit_RegGMM_q108.rds

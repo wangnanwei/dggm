@@ -1,0 +1,25 @@
+\begin{table}[ht]
+\centering
+\caption{GBM co-expression QTL data ($n=178$, $p=73$, $q=120$): network comparison of RegGMM and TwoStep-DGGM. An edge of $\hat B_h$ is a pair $j<k$ with $[\hat B_h]_{jk}\ne0$; the union graph contains pairs selected for at least one $h$.}
+\label{tab:rd_compare}
+\begin{tabular}{lrr}
+\toprule
+ & RegGMM & TwoStep \\
+\midrule
+Edges in $\hat B_0$ & 275 & 444 \\
+Shared $\hat B_0$ edges & \multicolumn{2}{c}{258 (same sign: 258)} \\
+TwoStep-only / RegGMM-only & \multicolumn{2}{c}{186 / 17} \\
+Jaccard similarity of $\hat B_0$ & \multicolumn{2}{c}{0.560} \\
+Edges in the union graph & 364 & 634 \\
+Isolated genes in $\hat B_0$ & 26 & 13 \\
+Mean (max) degree & 7.5 (18) & 12.2 (23) \\
+Covariate-specific edges & 143 & 375 \\
+Shared covariate-specific edges & \multicolumn{2}{c}{98 (69\% of RegGMM)} \\
+Covariates modifying the network & 50 & 79 \\
+Kim \& Zhang SNPs recovered (of 6) & 6 & 5 \\
+Edges from SNPs with $<10$ carriers & 34 & 94 \\
+Covariates with diagonal effects & -- & 40 \\
+Genes with $\ge1$ diagonal effect & -- & 27 \\
+\bottomrule
+\end{tabular}
+\end{table}

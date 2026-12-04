@@ -1,0 +1,66 @@
+\section{Model}
+For subject $i=1,\dots,n$ let $Y_i=(Y_{i1},\dots,Y_{ip})^\top$ be the responses and
+$u_i=(u_{i1},\dots,u_{iq})^\top$ the covariates, with $u_{i0}=1$. The dynamic Gaussian
+graphical model (DGGM) is $Y_i\mid u_i\sim N_p\{0,K(u_i)^{-1}\}$ with
+\begin{equation}
+  [K(u)]_{jk}=\sum_{h=0}^{q}[B_h]_{jk}\,u_h\quad(j\neq k),\qquad
+  [K(u)]_{jj}=\exp(\gamma_j^\top \tilde u),
+  \label{eq:model}
+\end{equation}
+where $\tilde u=(1,u^\top)^\top$ and $\gamma_j=(\gamma_{j0},\dots,\gamma_{jq})^\top$.
+$B_0$ is the population-level network and $B_h$ ($h\ge1$) the effect of covariate $h$.
+Writing $t_{ij}=\gamma_j^\top\tilde u_i$, the conditional distribution of node $j$ gives the
+node-wise regression
+\begin{equation}
+  z_{ij}:=Y_{ij}e^{t_{ij}/2}=\sum_{k\neq j}\sum_{h=0}^{q}\beta_{jkh}\,
+  \underbrace{e^{-t_{ij}/2}u_{ih}Y_{ik}}_{W_{ij,kh}}+\varepsilon_{ij},\qquad
+  \varepsilon_{ij}\sim N(0,1),\qquad \beta_{jkh}=-[B_h]_{jk}.
+  \label{eq:nodewise}
+\end{equation}
+
+\section{Methods compared}
+All three methods estimate the $p$ node-wise regressions separately with the same
+design $D_j=[Y_{-j}\mid Y_{-j}u_1\mid\cdots\mid Y_{-j}u_q]$ ($n\times(p-1)(q+1)=n\times4949$).
+The node-wise estimates of the off-diagonal terms are made symmetric with the
+conservative rule of Zhang and Li (2023, eq.~10): $[\hat B_h]_{jk}=[\hat B_h]_{kj}$ is the
+estimate with the smaller magnitude, so a term is nonzero only if it is selected in
+both regressions. Penalty parameters $\lambda$ are chosen by 5-fold cross-validation
+(the same folds for all nodes and methods; folds of replicate $r$ of size $n$ use seed
+$1000n+r$), using the value that minimises the CV error.
+
+\paragraph{Lasso (constant diagonal).}
+Assumes $[K(u)]_{jj}=\sigma^{jj}$, so that $Y_j=D_j\beta_j+e_j$ with
+$\beta_{jkh}=-[B_h]_{jk}/\sigma^{jj}$ and $\operatorname{var}(e_j)=1/\sigma^{jj}$.
+$\beta_j$ is estimated by the lasso (\texttt{glmnet}); then
+$\hat\sigma^{jj}=\max(n-\hat s_j,n/2)/\|Y_j-D_j\hat\beta_j\|^2$ ($\hat s_j$ = number of nonzero
+coefficients) and $[\hat B_h]_{jk}=-\hat\sigma^{jj}\hat\beta_{jkh}$.
+
+\paragraph{RegGMM (Zhang and Li, 2023; constant diagonal).}
+As the Lasso, but $\beta_j$ minimises the sparse group lasso criterion
+\[
+\frac1{2n}\|Y_j-D_j\beta_j\|_2^2+\alpha\lambda\|\beta_j\|_1+(1-\alpha)\lambda\sum_{h=1}^{q}\|\beta_{j(h)}\|_2 ,
+\]
+where $\beta_{j(h)}=(\beta_{jkh})_{k\neq j}$ is the block of covariate $h$; the
+population block $h=0$ receives only the lasso penalty. Fitted with \texttt{sparsegl};
+$\alpha=0.25$ is fixed and $\lambda$ is chosen by CV.
+
+\paragraph{TwoStep-DGGM (proposed).}
+Alternates, for each node $j$, between the off-diagonal and the diagonal parameters:
+\begin{enumerate}
+\item[Step 1] (off-diagonal, given $\gamma_j$). Form $z_j$ and $W_j$ in \eqref{eq:nodewise}
+  and minimise $\frac1{2n}\|z_j-W_j\beta_j\|^2$ plus the same sparse group lasso penalty
+  ($\alpha=0.25$, no group penalty on $h=0$). Columns are scaled by the fixed column norms
+  of $D_j$, so the penalty is the same in every iteration.
+\item[Step 2] (diagonal, given $\beta_j$). With $a_i=Y_{ij}^2$,
+  $c_i=(\sum_{k,h}[\hat B_h]_{jk}u_{ih}Y_{ik})^2$ and $\eta_i=\gamma_j^\top\tilde u_i$, minimise
+  \[
+   \frac1{2n}\sum_{i=1}^n\big(a_ie^{\eta_i}+c_ie^{-\eta_i}-\eta_i\big)
+   +\lambda_3\sum_{h=1}^q|\gamma_{jh}|
+  \]
+  by a proximal Newton (penalised IRLS) algorithm with step-halving.
+\end{enumerate}
+Starting from $\gamma_j=(-\log\widehat{\operatorname{var}}(Y_j),0,\dots,0)$, $\lambda$
+(Step~1) and $\lambda_3$ (Step~2, 20-point path) are chosen by 5-fold CV \emph{in every
+iteration}. The iterations stop when the largest change in $(\beta_j,\gamma_j)$ is below
+$10^{-3}$ or the relative decrease of the node's loss is below $10^{-4}$ (checked from the
+second iteration; at most 50 iterations).

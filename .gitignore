@@ -1,0 +1,22 @@
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# outputs written by the scripts
+dggm_code/results/*
+!dggm_code/results/diag_metrics.csv
+realdata/results/**/*.rds
+
+# raw GBM data is not redistributed here (see realdata/README.md)
+realdata/GBMdata/
+realdata/gbm_clean.RData
+
+# raw simulation results (download from the GitHub release instead)
+server_results/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini

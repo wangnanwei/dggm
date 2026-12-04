@@ -1,0 +1,28 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Diagonal coefficients: mean (standard error) over replicates. TPR$_\Gamma$: proportion of the true diagonal effects of covariates 6--10 and 11--15 selected; FPR$_\Gamma$: proportion of the zero diagonal effects of the edge-only covariates 1--5 and of the noise covariates 16--100 selected. Lasso and RegGMM assume a constant diagonal and select no diagonal covariate effects (--).}
+\label{tab:diagonal}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccccc}
+\toprule
+$n$ & Method & Err$(\Gamma)$ & TPR$_\Gamma$ (6--10) & TPR$_\Gamma$ (11--15) & FPR$_\Gamma$ (1--5) & FPR$_\Gamma$ (16--100) \\
+\midrule
+\multirow{3}{*}{500} & Lasso & 64.89 (0.05) & -- & -- & -- & -- \\
+ & RegGMM & 68.53 (0.09) & -- & -- & -- & -- \\
+ & TwoStep-DGGM & \textbf{36.62 (0.18)} & 0.892 (0.003) & 0.905 (0.002) & 0.191 (0.002) & 0.174 (0.002) \\
+\midrule
+\multirow{3}{*}{1000} & Lasso & 64.65 (0.03) & -- & -- & -- & -- \\
+ & RegGMM & 68.05 (0.06) & -- & -- & -- & -- \\
+ & TwoStep-DGGM & \textbf{24.06 (0.09)} & 0.986 (0.001) & 0.991 (0.001) & 0.239 (0.003) & 0.212 (0.002) \\
+\midrule
+\multirow{3}{*}{2000} & Lasso & 64.51 (0.02) & -- & -- & -- & -- \\
+ & RegGMM & 67.05 (0.04) & -- & -- & -- & -- \\
+ & TwoStep-DGGM & \textbf{16.40 (0.14)} & 0.997 (0.001) & 0.999 (0.001) & 0.257 (0.004) & 0.225 (0.002) \\
+\midrule
+\multirow{3}{*}{3000} & Lasso & 64.44 (0.02) & -- & -- & -- & -- \\
+ & RegGMM & 66.40 (0.04) & -- & -- & -- & -- \\
+ & TwoStep-DGGM & \textbf{13.45 (0.20)} & 0.998 (0.001) & 0.998 (0.001) & 0.264 (0.004) & 0.226 (0.002) \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,34 @@
+Package: dggm
+Type: Package
+Title: High-Dimensional Covariate-Dependent Gaussian Graphical Models
+Version: 0.1.0
+Authors@R: c(
+    person("Qiong", "Li", role = "aut"),
+    person("Nanwei", "Wang", email = "wangnanwei@gmail.com", role = c("aut", "cre")),
+    person("Le", "Zhou", role = "aut"))
+Description: Estimation of covariate-dependent Gaussian graphical models in which
+    both the off-diagonal entries and the diagonal of the precision matrix depend on
+    covariates, K_jk(u) = sum_h [B_h]_jk u_h and K_jj(u) = exp(gamma_j'(1, u)).
+    Implements the proposed two-step method (TwoStep-DGGM), which alternates a sparse
+    group lasso for the off-diagonal part with a penalised proximal Newton fit of the
+    diagonal, and the competitors used in the paper: node-wise lasso and RegGMM
+    (Zhang and Li, 2023), both with a constant diagonal. Also provides the
+    simulation designs of the paper (graph construction, data generation by
+    rejection sampling), evaluation criteria and ROC curves.
+License: GPL-3
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    glmnet,
+    sparsegl,
+    igraph,
+    parallel,
+    stats,
+    utils,
+    graphics,
+    grDevices
+Suggests:
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = FALSE)
+RoxygenNote: 7.3.1

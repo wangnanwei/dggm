@@ -1,0 +1,55 @@
+REMBRANDT GBM co-expression QTL: RegGMM vs TwoStep-DGGM
+n = 178 subjects, p = 73 genes, q = 120 covariates (118 SNPs + age + gender)
+Settings: alpha = 0.25, 5-fold CV (seed 1, identical folds), lambda.min, AND rule.
+
+1. NETWORK COMPARISON
+  B_0 edges: RegGMM 275, TwoStep 444, shared 258 (93.8% of RegGMM), same sign 258/258, Jaccard 0.560
+  TwoStep-only 186, RegGMM-only 17; union graph 364 vs 634
+  Isolated genes 26 vs 13; mean (max) degree 7.5 (18) vs 12.2 (23)
+  Hubs RegGMM: PDGFRB(18), CDKN1A(17), DDB2(17), PRKCA(16), SHC2(16)
+  Hubs TwoStep: MAPK3(23), CDKN1A(23), CALM1(21), PRKCA(20), DDB2(20)
+  Covariate-specific edges: 143 vs 375; shared 98 (68.5% of RegGMM)
+  Network-modifying covariates: 50 vs 79; shared 48, RegGMM-only 2, TwoStep-only 31
+  Kim & Zhang SNPs recovered: RegGMM 6/6 (rs6701524,rs10509346,rs10519201,rs1347069,rs503314,rs306098); TwoStep 5/6 (rs6701524,rs10509346,rs10519201,rs1347069,rs306098)
+  Edges due to SNPs with <10 carriers: 34/143 (RegGMM), 94/375 (TwoStep)
+
+2. DIAGONAL (CONDITIONAL VARIANCE) EFFECTS -- only TwoStep can detect these
+  40 covariates affect at least one gene's diagonal; 27 genes have >=1 effect
+  age affects 13 genes; gamma_age range -0.066 to 0.194
+  SNP diagonal effects: 39 SNPs, median carriers 84, min carriers 30
+  K_jj varies across subjects under TwoStep: median CV 0.078 (among 27 affected genes), max CV 0.199 (RegGMM: 0 by construction)
+  Diagonal intercept K_jj(0): RegGMM range 0.80-67.83, TwoStep range 1.01-5.06
+
+3. CONDITIONAL GAUSSIAN (PSEUDO-)LIKELIHOOD -- in-sample, same data for both models
+   y_ij | rest, x_i ~ N(-sum K_jk(x_i) y_ik / K_jj(x_i), 1/K_jj(x_i))
+  Total pseudo-NLL: RegGMM 22566.8, TwoStep 16222.9, improvement 6344.0 (28.11%)
+  Joint multivariate NLL: RegGMM 23445.6, TwoStep 17416.6, improvement 6029.0
+  K(x_i) positive definite for 178/178 subjects (RegGMM), 178/178 (TwoStep)
+  Per-subject difference: mean 35.64, SD 67.91, TwoStep better for 172/178 subjects (96.6%)
+  Wilcoxon signed-rank (paired, one-sided) p = <2e-16
+  Genes fit better: TwoStep 62, RegGMM 5, tie 6 (of 73); median per-gene gain 9.2
+  Top gains: CALML4(+5495), CALML5(+156), E2F2(+42), KRAS(+41), CAMK1G(+41), E2F1(+36), PIK3CB(+30), RAF1(+29)
+
+3b. ROBUSTNESS -- the aggregate gain is concentrated in one gene
+  CALML4 contributes 5495 of the 6344 total gain (86.6%).
+  For this gene RegGMM selected df=1085 terms (n=178) and its constant-diagonal
+  estimator gives sigma_jj = 67.8 (conditional variance 0.0147), vs TwoStep K_jj(0) = 2.67.
+  Overall the largest RegGMM sigma_jj is 67.8 (CALML4); TwoStep intercepts stay in 1.01-5.06.
+  Gain excluding the top gene: 849 (3.8% of RegGMM NLL); excluding top 5: 570.
+  Interpretation: TwoStep still wins for 172/178 subjects and after removing the
+  outlier, but the headline 28% figure is driven by RegGMM's unstable variance
+  estimate for one gene and should not be quoted on its own.
+
+4. COMPLEXITY-PENALISED SCORES (lower is better)
+  Effective df: RegGMM 418 off-diag + 73 diag = 491; TwoStep 819 + 151 = 970
+  RegGMM   AIC      46116  BIC(n)      47678  BIC(n*p)      49785  eBIC      53912
+  TwoStep  AIC      34386  BIC(n)      37472  BIC(n*p)      41634  eBIC      49788
+
+  CAUTION: all likelihood scores are in-sample. The complexity penalties are
+  descriptive (composite/pseudo-likelihood AIC-BIC-type scores), not a formal test.
+  A strictly out-of-sample comparison needs both methods refitted inside CV folds.
+
+5. REPRODUCTION CHECK
+  Node 1 was refitted from scratch with both methods at seed 1: lambda, beta,
+  gamma, n_iter and convergence matched the saved fits exactly (max diff = 0).
+

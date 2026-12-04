@@ -1,0 +1,88 @@
+\section{Discussion}
+
+\paragraph{Edge selection.}
+TwoStep-DGGM has the highest TPR$_B$ at $n=500$ (0.376 against 0.314 for RegGMM;
+Table~\ref{tab:selection}), and the two methods are about equal at $n=1000$ (0.520 against
+0.512; TwoStep-DGGM finds more true terms in 57 of the 100 replicates, Table~\ref{tab:paired}).
+At $n=2000$ and 3000 RegGMM recovers slightly more true terms (TPR$_B$ 0.711 and 0.806 against
+0.680 and 0.769; on average 6.4 and 7.6 more, in 90 and 94 of the 100 replicates). With 100
+replicates TwoStep-DGGM has the lowest FPR$_B$ at every sample size (1.48, 2.24, 3.60 and 4.61
+per thousand against 1.81, 4.20, 9.64 and 14.56), i.e.\ two to three times fewer false
+positives for $n\ge1000$: on the same data it selects 41, 242, 746 and 1229 fewer false terms,
+fewer in 70, 100, 100 and 99 of the 100 replicates. Its precision is the highest at every $n$
+(0.31, 0.29, 0.25 and 0.23 against 0.24, 0.18, 0.11 and 0.09). The Lasso recovers the fewest
+true terms (TPR$_B$ 0.14--0.55) with a precision of 0.08--0.10.
+
+\paragraph{Where the differences come from.}
+The counts by block (in \texttt{metrics.csv}) show three sources.
+\emph{(i) Population edges:} TwoStep-DGGM finds more of the 100 edges of $B_0$ (73, 91, 99 and 99
+against 59, 83, 97 and 99); the Lasso finds only 5--28 of them.
+\emph{(ii) Edge-only covariates 1--5:} the two methods find about the same number of the 51
+true terms (e.g.\ 32 against 33 at $n=3000$).
+\emph{(iii) Shared covariates 6--10:} RegGMM finds more of the 54 true terms (25 and 33 against
+18 and 26 at $n=2000$ and 3000), but with six to seven times as many false terms in these blocks
+(330 and 516 against 52 and 76). Its constant-diagonal fit needs the induced terms
+$[B_0]_{jk}\gamma_{jh}$ in the blocks of the covariates that change the diagonal; they keep the
+shared blocks in the model, which also lets some true covariate terms through. The extra true
+terms of RegGMM at $n\ge2000$ are therefore mostly covariate terms of the shared group, and
+almost all of its additional false terms are induced terms or noise.
+
+\paragraph{Diagonal-only and noise covariates.}
+Table~\ref{tab:inactive} shows the same effect for the diagonal-only covariates 11--15: RegGMM
+selects 76--100\% of them with 17, 72, 247 and 422 false terms in their blocks, whereas
+TwoStep-DGGM has only 3, 4, 7 and 11 false terms there in total (it selects 29--52\% of these
+covariates, mostly through single stray terms; 15--34\% with the two-term rule). On the 85 noise
+covariates TwoStep-DGGM also selects fewer covariates (28--47\% against 36--62\%) and fewer
+false terms (61--218 against 89--579).
+
+\paragraph{Covariate selection.}
+TwoStep-DGGM selects fewer inactive covariates at every $n$ (FPR$_X$ 0.28, 0.33, 0.42 and 0.47
+against 0.38, 0.50, 0.60 and 0.64; Table~\ref{tab:covsel}). It needs a larger sample to select
+all active covariates: TPR$_X$ is 0.55, 0.78, 0.95 and 0.99 (RegGMM 0.76, 0.95, 1 and 1). The
+shortfall is mainly in the shared covariates 6--10 (selected 56\%, 73\%, 90\% and 98\% of the
+time against 87\% and then 100\%), where RegGMM is helped by its induced terms. The Lasso selects
+every active covariate but also almost every inactive one (FPR$_X\ge0.94$).
+
+\paragraph{Estimation and diagonal.}
+TwoStep-DGGM has the smallest Err$(B)$ and Err$(\Omega)_{\mathrm{off}}$ at every $n$
+(Table~\ref{tab:estimation}; e.g.\ 16.96 and 2.19 at $n=3000$ against 17.98 and 2.89 for RegGMM).
+The diagonal makes the largest difference: Err$(\Omega)$ of TwoStep-DGGM falls from 68 to 14 and
+RelErr$(\Omega)$ from 0.38 to 0.17, whereas the constant-diagonal methods stay at about 183--201
+and 0.62--0.66 for $n\ge1000$ (for RegGMM at $n=500$ the mean Err$(\Omega)$ of 290 is driven by
+three replicates with a very large $\hat\sigma^{jj}$ for some node; its median is 206).
+TwoStep-DGGM selects 89--90\% of the 500 true diagonal effects at $n=500$ and 99--100\% for
+$n\ge1000$, with a false positive rate for diagonal effects of 0.17--0.26, and Err$(\Gamma)$ falls
+from 36.6 to 13.5 (Table~\ref{tab:diagonal}) against 64--69 for the Lasso and RegGMM.
+
+\paragraph{Empty node-wise fits and convergence.}
+At $n=500$ many node-wise regressions select no term even with $\lambda$ at the CV minimum:
+1392 of the 5000 RegGMM fits (28\%), 881 of the TwoStep-DGGM fits (18\%) and 366 of the Lasso
+fits (7\%; Table~\ref{tab:convergence}); for $n\ge2000$ they are rare. TwoStep-DGGM met the
+stopping rule in 19{,}662 of the 20{,}000 node-wise fits (98.3\%), with 7.8--8.7 iterations on
+average.
+
+\paragraph{Comparison with the 10-replicate study.}
+Replicates 1--10 use the data and CV folds of the earlier 10-replicate study 14 and reproduce its
+node-wise fits exactly (largest difference of a coefficient $<2\times10^{-15}$). With 100
+replicates the standard errors are about $\sqrt{10/100}\approx0.32$ times those of the earlier
+study, and its conclusions are confirmed: the means change little (e.g.\ TPR$_B$ at $n=3000$:
+TwoStep-DGGM 0.769 in both, RegGMM 0.806 against 0.805). One small change: at $n=500$
+TwoStep-DGGM now also has the lowest FPR$_B$ (1.48 against 1.81 per thousand), so its FPR$_B$ is
+the lowest at every sample size.
+
+\paragraph{Computing time.}
+TwoStep-DGGM needs 2.4, 3.9, 16.8 and 26.6 one-core hours per replicate, 11--29 times as much as
+RegGMM (Table~\ref{tab:time}). The four sample sizes ran on the same computer, two at a time
+($n=500$ with 1000, then $n=2000$ with 3000) and partly together with the runs of study 12, so
+the times are not directly comparable between the pairs; the wall-clock times were \walltime\
+hours.
+
+\paragraph{Conclusion.}
+With 100 replicates and balanced population and covariate effects, TwoStep-DGGM gives the most
+accurate networks: the highest precision and the lowest false positive rate at every $n$, two to
+three times fewer false terms than RegGMM for $n\ge1000$, the smallest estimation errors, and an
+accurate covariate-dependent diagonal. RegGMM recovers a few more true terms at $n\ge2000$,
+almost all of them in the blocks of the covariates that also change the diagonal, where its
+misspecification keeps the blocks open; this comes with many false terms there and in the
+blocks of the diagonal-only covariates. The main weakness of TwoStep-DGGM remains the detection
+of active covariates, in particular the shared ones, at small sample sizes.
