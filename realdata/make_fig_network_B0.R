@@ -1,63 +1,38 @@
-## Figure 1 of the real-data section: baseline network B_0 (TwoStep), circular layout by KEGG module,
-## edges bundled through the module hierarchy. Run from the repository root (or set DGGM_ROOT).
+## Figure 1 of the real-data section: baseline network B_0 (TwoStep). Connected genes in a stress layout,
+## genes with no selected edges in a separate row underneath. Run from the repository root (or set DGGM_ROOT).
 ## Needs realdata/gbm_clean.RData and realdata/results/fit_TwoStep.rds (see realdata/README.md).
 suppressPackageStartupMessages({library(ggplot2); library(igraph); library(ggraph)})
 U <- Sys.getenv("DGGM_ROOT", ".")
 suppressWarnings(load(file.path(U, "realdata", "gbm_clean.RData")))
 f <- readRDS(file.path(U, "realdata", "results", "fit_TwoStep.rds"))
-f$B <- lapply(f$B, function(M) { M[abs(M) < 1e-8] <- 0; M })
-g <- colnames(Y_resid); p <- length(g); ut <- upper.tri(diag(p))
-mods <- c("Growth factors & receptors", "Ca2+ / PKC", "Ras-Raf-MEK-ERK", "PI3K-Akt-mTOR", "Cell cycle / p53")
-grp <- factor(rep(mods, c(9, 18, 17, 11, 18)), levels = mods)
+K <- f$B[[1]]; K[abs(K) < 1e-8] <- 0
+g <- colnames(Y_resid); p <- length(g)
+A <- (K != 0) * 1; diag(A) <- 0
+G <- graph_from_adjacency_matrix(A, mode = "undirected"); V(G)$name <- g
+deg <- degree(G); conn <- deg > 0
+Gc <- induced_subgraph(G, which(conn))
 
-## baseline partial correlations
-K <- f$B[[1]]; d <- exp(f$Gamma[, 1]); R <- -K / sqrt(outer(d, d))
-idx <- which(ut & K != 0, arr.ind = TRUE)
-ed <- data.frame(from = g[idx[, 1]], to = g[idx[, 2]], pcor = R[idx])
-ed$sign <- factor(ifelse(ed$pcor > 0, "positive", "negative"), levels = c("positive", "negative"))
-ed$w <- abs(ed$pcor); ed <- ed[order(ed$w), ]          # strong edges drawn last (on top)
-deg <- rowSums(K != 0) - (diag(K) != 0)
+## connected genes: stress layout, scaled to [-1, 1] x [-0.62, 1]
+set.seed(1)
+lc <- as.matrix(create_layout(Gc, layout = "stress")[, c("x", "y")])
+lc[, 1] <- scales::rescale(lc[, 1], c(-1, 1)); lc[, 2] <- scales::rescale(lc[, 2], c(-0.55, 1))
+## isolated genes: one evenly spaced row underneath
+iso <- g[!conn]; xi <- if (length(iso) > 1) seq(-0.95, 0.95, length.out = length(iso)) else 0
+lay <- matrix(NA_real_, p, 2); lay[conn, ] <- lc; lay[!conn, ] <- cbind(xi, -0.92)
+V(G)$iso <- !conn
 
-## hierarchy root -> module -> gene, used for the circular layout and edge bundling
-hier <- rbind(data.frame(from = "root", to = mods), data.frame(from = as.character(grp), to = g))
-vert <- data.frame(name = c("root", mods, g),
-                   module = factor(c(NA, mods, as.character(grp)), levels = mods),
-                   degree = c(NA, rep(NA, 5), deg), leaf = c(FALSE, rep(FALSE, 5), rep(TRUE, p)))
-G <- graph_from_data_frame(hier, vertices = vert)
-lay <- create_layout(G, layout = "dendrogram", circular = TRUE)
-## rotate so the first module starts at 12 o'clock and modules run clockwise
-th <- atan2(lay$y, lay$x); r <- sqrt(lay$x^2 + lay$y^2); th0 <- th[match(g[1], lay$name)]
-th <- pi/2 - (th0 - th) - 0.04; lay$x <- r * cos(th); lay$y <- r * sin(th)
-lf <- lay$leaf
-lay$ang <- ifelse(lf, atan2(lay$y, lay$x) * 180 / pi, NA)
-lay$lab_ang <- ifelse(lay$ang > 90 | lay$ang < -90, lay$ang + 180, lay$ang)
-lay$hj <- ifelse(lay$ang > 90 | lay$ang < -90, 1, 0)
-lay$iso <- lf & lay$degree == 0
-from <- match(ed$from, lay$name); to <- match(ed$to, lay$name)
-
-pal <- c("#E69F00", "#56B4E9", "#009E73", "#CC79A7", "#7F7F7F")   # Okabe-Ito
-names(pal) <- mods
-fig <- ggraph(lay) +
-  geom_conn_bundle(data = get_con(from = from, to = to, sign = ed$sign, w = ed$w),
-                   aes(edge_colour = sign, edge_alpha = w, edge_width = w), tension = 0.75, n = 30) +
-  scale_edge_colour_manual(values = c(positive = "#C0392B", negative = "#2166AC"), name = "Partial correlation") +
-  scale_edge_alpha_continuous(range = c(0.12, 0.9), guide = "none") +
-  scale_edge_width_continuous(range = c(0.15, 1.3), name = "|partial correlation|",
-                              breaks = c(0.05, 0.1, 0.2)) +
-  geom_node_point(aes(filter = leaf & !iso, colour = module, size = degree)) +
-  geom_node_point(aes(filter = iso, colour = module), shape = 1, size = 1.6, stroke = 0.6, show.legend = FALSE) +
-  scale_colour_manual(values = pal, breaks = mods, name = "KEGG module", drop = FALSE) +
-  scale_size_continuous(range = c(1.2, 4), name = "Degree", breaks = c(5, 10, 20)) +
-  geom_node_text(aes(filter = leaf, x = x * 1.07, y = y * 1.07, label = name, angle = lab_ang, hjust = hj,
-                     colour = module), size = 2.3, show.legend = FALSE) +
-  coord_fixed(clip = "off") + expand_limits(x = c(-1.3, 1.3), y = c(-1.3, 1.3)) +
-  theme_void(base_size = 9) +
-  theme(legend.position = "right", legend.box = "vertical", legend.spacing.y = unit(2, "pt"),
-        legend.key.height = unit(10, "pt"), legend.title = element_text(face = "bold", size = 8),
-        legend.text = element_text(size = 7), plot.margin = margin(4, 4, 4, 4)) +
-  guides(edge_colour = guide_legend(order = 1, override.aes = list(edge_width = 1, edge_alpha = 1)),
-         edge_width = guide_legend(order = 2), colour = guide_legend(order = 3, override.aes = list(size = 2.5)),
-         size = guide_legend(order = 4))
+fig <- ggraph(G, layout = "manual", x = lay[, 1], y = lay[, 2]) +
+  annotate("segment", x = -1.05, xend = 1.05, y = -0.74, yend = -0.74, colour = "grey80", linewidth = 0.3) +
+  annotate("text", x = -1.05, y = -0.79, label = sprintf("Genes with no selected edges (%d)", sum(!conn)),
+           hjust = 0, size = 2.6, colour = "grey35", fontface = "italic") +
+  geom_edge_link(edge_colour = "grey55", edge_alpha = 0.35, edge_width = 0.25) +
+  geom_node_point(aes(filter = !iso), shape = 21, size = 3.2, fill = "#4C72B0", colour = "white", stroke = 0.4) +
+  geom_node_point(aes(filter = iso), shape = 21, size = 3.2, fill = "white", colour = "#4C72B0", stroke = 0.6) +
+  geom_node_text(aes(filter = !iso, label = name), size = 2.2, repel = TRUE, colour = "grey15",
+                 max.overlaps = Inf, box.padding = 0.18, point.padding = 0.12, segment.colour = NA, seed = 1) +
+  geom_node_text(aes(filter = iso, label = name), size = 2.2, vjust = 2.1, colour = "grey15") +
+  coord_cartesian(xlim = c(-1.08, 1.08), ylim = c(-1.0, 1.04), expand = FALSE, clip = "off") +
+  theme_void() + theme(plot.margin = margin(6, 6, 6, 6))
 out <- Sys.getenv("FIG_OUT", file.path(U, "realdata", "results", "fig_gbm_network_B0.pdf"))
-ggsave(out, fig, width = 7.2, height = 5.6, device = cairo_pdf)
-cat("edges", nrow(ed), "pos", sum(ed$sign=="positive"), "neg", sum(ed$sign=="negative"), "isolated", sum(deg==0), "\n")
+ggsave(out, fig, width = 7.2, height = 6.4, device = cairo_pdf)
+cat("connected", sum(conn), "isolated", sum(!conn), "edges", ecount(G), "\n")
